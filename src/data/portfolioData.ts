@@ -146,9 +146,9 @@ export const portfolioData = {
     { title: 'Creatividad', description: 'Encuentro formas originales de unir funcionalidad y narrativa.', icon: '✨' },
   ] satisfies SoftSkill[],
   hardSkills: [
-    { category: 'Frontend', skills: [{ name: 'React / TypeScript', level: 92 }, { name: 'Three.js', level: 82 }, { name: 'CSS / Motion', level: 88 }] },
-    { category: 'Backend', skills: [{ name: 'Node.js', level: 84 }, { name: 'PostgreSQL', level: 78 }, { name: 'APIs REST', level: 90 }] },
-    { category: 'DevOps/Tools', skills: [{ name: 'Git / GitHub', level: 94 }, { name: 'Docker', level: 72 }, { name: 'CI/CD', level: 76 }] },
+    { category: 'Frontend', skills: [{ name: 'Frontend & Ecosistema SPA', level: 92 }, { name: 'Gráficos 3D Web & Fundamentos Vanilla', level: 76 }] },
+    { category: 'Backend', skills: [{ name: 'Backend & Arquitectura API REST', level: 88 }, { name: 'Bases de Datos & Persistencia', level: 85 }] },
+    { category: 'DevOps/Tools', skills: [{ name: 'DevOps, Contenedores & Observabilidad', level: 82 }, { name: 'Seguridad Web, QA & Testing', level: 80 }] },
   ] satisfies HardSkillCategory[],
   contact: {
     message: '¿Tienes una idea interesante? Encontre mi siguiente navegante de galaxias.',
