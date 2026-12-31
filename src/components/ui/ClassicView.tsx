@@ -49,7 +49,18 @@ export function ClassicView({ profile, projects, hardSkills, softSkills, contact
                 <p>{project.tagline}</p>
               </button>
               <p className="classic-card__description">{project.description}</p>
+              {project.highlights && (
+                <section className="classic-card__highlights" aria-label={`Características principales de ${project.title}`}>
+                  <h4>Características principales</h4>
+                  <ul className="project-highlights">
+                    {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                  </ul>
+                </section>
+              )}
               <div className="tech-list">{project.techStack.map((tech) => <span key={tech}>{tech}</span>)}</div>
+              {project.demoCredentials && (
+                <p className="project-demo-note">{project.demoCredentials}</p>
+              )}
               <div className="classic-card-links">
                 <a href={project.liveUrl} target="_blank" rel="noreferrer"><ExternalLink size={14} aria-hidden="true" /> DEPLOY // LIVE</a>
                 <a href={project.repoUrl} target="_blank" rel="noreferrer"><Code2 size={14} aria-hidden="true" /> SOURCE // REPO</a>

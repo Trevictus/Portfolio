@@ -89,12 +89,23 @@ export function DetailModal({ project, onClose }: DetailModalProps) {
             <p className="detail-modal__section-label">MISSION LOG // OVERVIEW</p>
             <p className="detail-modal__description">{project.description}</p>
           </section>
+          {project.highlights && (
+            <section aria-label="Características principales">
+              <p className="detail-modal__section-label">KEY FEATURES</p>
+              <ul className="project-highlights">
+                {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+              </ul>
+            </section>
+          )}
           <section aria-label="Tecnologías utilizadas">
             <p className="detail-modal__section-label">SYSTEMS // TECH STACK</p>
             <div className="tech-list">
               {project.techStack.map((tech) => <span key={tech}>{tech}</span>)}
             </div>
           </section>
+          {project.demoCredentials && (
+            <p className="project-demo-note">{project.demoCredentials}</p>
+          )}
         </div>
         <footer className="modal-actions">
           <a href={project.liveUrl} target="_blank" rel="noreferrer" className="primary-action">
