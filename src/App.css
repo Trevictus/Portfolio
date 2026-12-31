@@ -792,6 +792,10 @@ button:focus-visible, a:focus-visible {
 .contact-form__submit:hover { transform: translateY(-2px); background: #ffda75; }
 .contact-form__submit:active { transform: translateY(0); }
 .contact-form__status { align-self: center; margin: 0; color: #ffe6a0; font-size: 9px; line-height: 1.6; }
+.contact-form__status.is-success { color: #9ef3ce; }
+.contact-form__status.is-error { color: #ff9a9a; }
+.contact-form__submit:disabled { transform: none; opacity: .62; cursor: not-allowed; }
+.contact-form__submit:disabled:hover { background: #fbbf24; }
 .signal-viewer { position: relative; min-height: 270px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(244, 114, 182, .42); background: radial-gradient(ellipse at center, rgba(244, 114, 182, .12), transparent 58%), rgba(8, 5, 14, .88); }
 .signal-viewer::before, .signal-viewer::after { position: absolute; z-index: 1; inset: 0; pointer-events: none; content: ""; }
 .signal-viewer::before { background: linear-gradient(rgba(244, 114, 182, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(244, 114, 182, .09) 1px, transparent 1px); background-size: 28px 28px; }

@@ -15,6 +15,10 @@ import {
 } from 'lucide-react'
 import type { SeabedSection } from '../aquarium/SeabedInteractiveProps'
 import { portfolioData } from '../../data/portfolioData'
+import {
+  ContactChannelNotConfiguredError,
+  sendContactMessage,
+} from '../../utils/sendContactMessage'
 
 interface SeabedSectionModalProps {
   section: SeabedSection | null
@@ -57,12 +61,23 @@ const sectionHeaders: Record<SeabedSection, SectionHeader> = {
 }
 
 type CopyFeedback = { value: string; status: 'ok' | 'error' }
+type ContactFormStatus = 'idle' | 'submitting' | 'success' | 'error'
+
+const contactChannelConfigured = Boolean(import.meta.env.VITE_WEB3FORMS_KEY)
+const idleContactMessage = 'CANAL EN LÍNEA // LISTO PARA TRANSMITIR'
+const missingContactChannelMessage =
+  'CANAL DE TRANSMISIÓN NO CONFIGURADO // DEFINE VITE_WEB3FORMS_KEY EN EL ENTORNO.'
 
 export function SeabedSectionModal({ section, onClose, data }: SeabedSectionModalProps) {
   const [renderedSection, setRenderedSection] = useState(section)
   const [isOpen, setIsOpen] = useState(Boolean(section))
   const [copyFeedback, setCopyFeedback] = useState<CopyFeedback | null>(null)
-  const [draftPrepared, setDraftPrepared] = useState(false)
+  const [contactFormStatus, setContactFormStatus] = useState<ContactFormStatus>(
+    contactChannelConfigured ? 'idle' : 'error',
+  )
+  const [contactStatusMessage, setContactStatusMessage] = useState(
+    contactChannelConfigured ? idleContactMessage : missingContactChannelMessage,
+  )
   const [videoUnavailable, setVideoUnavailable] = useState(false)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
@@ -79,7 +94,10 @@ export function SeabedSectionModal({ section, onClose, data }: SeabedSectionModa
       frame = window.requestAnimationFrame(() => {
         setRenderedSection(section)
         setCopyFeedback(null)
-        setDraftPrepared(false)
+        setContactFormStatus(contactChannelConfigured ? 'idle' : 'error')
+        setContactStatusMessage(
+          contactChannelConfigured ? idleContactMessage : missingContactChannelMessage,
+        )
         setIsOpen(true)
       })
     } else if (renderedSection) {
@@ -93,6 +111,16 @@ export function SeabedSectionModal({ section, onClose, data }: SeabedSectionModa
       if (!section) document.body.style.cursor = 'default'
     }
   }, [section, renderedSection])
+
+  useEffect(() => {
+    if (contactFormStatus !== 'success') return
+    const timeout = window.setTimeout(() => {
+      setContactFormStatus('idle')
+      setContactStatusMessage(idleContactMessage)
+    }, 2200)
+
+    return () => window.clearTimeout(timeout)
+  }, [contactFormStatus])
 
   useEffect(() => {
     if (!isOpen) return
@@ -115,17 +143,37 @@ export function SeabedSectionModal({ section, onClose, data }: SeabedSectionModa
     }
   }
 
-  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
+    const form = event.currentTarget
+    const formData = new FormData(form)
     const name = String(formData.get('name') ?? '').trim()
     const email = String(formData.get('email') ?? '').trim()
     const message = String(formData.get('message') ?? '').trim()
-    const subject = encodeURIComponent(`Contacto desde el portfolio: ${name}`)
-    const body = encodeURIComponent(`${message}\n\nDe: ${name}\nEmail: ${email}`)
+    const botcheck = String(formData.get('botcheck') ?? '')
 
-    setDraftPrepared(true)
-    window.location.href = `mailto:${data.contact.email}?subject=${subject}&body=${body}`
+    if (botcheck.trim()) return
+
+    setContactFormStatus('submitting')
+    setContactStatusMessage('TRANSMITIENDO SEÑAL...')
+
+    try {
+      const result = await sendContactMessage({ name, email, message, botcheck })
+      if (result.status === 'spam') return
+
+      form.reset()
+      setContactFormStatus('success')
+      setContactStatusMessage('TRANSMISIÓN RECIBIDA // MENSAJE ENVIADO')
+    } catch (error) {
+      setContactFormStatus('error')
+      setContactStatusMessage(
+        error instanceof ContactChannelNotConfiguredError
+          ? missingContactChannelMessage
+          : error instanceof Error
+            ? `ERROR DE TRANSMISIÓN // ${error.message}`
+            : 'ERROR DE TRANSMISIÓN // NO SE PUDO ENVIAR EL MENSAJE.',
+      )
+    }
   }
 
   const handleDialogKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -326,6 +374,14 @@ export function SeabedSectionModal({ section, onClose, data }: SeabedSectionModa
               <div className="contact-terminal">
                 <h3 className="contact-terminal__title"><Send size={14} aria-hidden="true" /> TERMINAL DE MENSAJE DIRECTO</h3>
                 <form className="contact-form" onSubmit={handleContactSubmit}>
+                  <input
+                    aria-hidden="true"
+                    autoComplete="off"
+                    name="botcheck"
+                    style={{ display: 'none' }}
+                    tabIndex={-1}
+                    type="text"
+                  />
                   <div className="contact-field">
                     <label htmlFor="contact-name">Nombre</label>
                     <input id="contact-name" name="name" autoComplete="name" required maxLength={100} placeholder="Tu nombre" />
@@ -338,12 +394,31 @@ export function SeabedSectionModal({ section, onClose, data }: SeabedSectionModa
                     <label htmlFor="contact-message">Mensaje</label>
                     <textarea id="contact-message" name="message" required maxLength={3000} placeholder="Escribe tu mensaje..." />
                   </div>
-                  <button className="contact-form__submit" type="submit"><Send size={15} aria-hidden="true" /> Abrir correo</button>
-                  {draftPrepared && (
-                    <p className="contact-form__status" role="status">
-                      BORRADOR PREPARADO // REVISA Y ENVÍA EL MENSAJE EN TU CLIENTE DE CORREO
-                    </p>
-                  )}
+                  <button
+                    className="contact-form__submit"
+                    type="submit"
+                    disabled={
+                      !contactChannelConfigured
+                      || contactFormStatus === 'submitting'
+                      || contactFormStatus === 'success'
+                    }
+                  >
+                    <Send size={15} aria-hidden="true" />
+                    {contactFormStatus === 'submitting'
+                      ? 'TRANSMITIENDO SEÑAL...'
+                      : contactFormStatus === 'success'
+                        ? 'MENSAJE ENVIADO'
+                        : contactFormStatus === 'error'
+                          ? 'REINTENTAR TRANSMISIÓN'
+                          : 'TRANSMITIR MENSAJE'}
+                  </button>
+                  <p
+                    className={`contact-form__status${contactFormStatus === 'error' ? ' is-error' : ''}${contactFormStatus === 'success' ? ' is-success' : ''}`}
+                    role={contactFormStatus === 'error' ? 'alert' : 'status'}
+                    aria-live={contactFormStatus === 'error' ? 'assertive' : 'polite'}
+                  >
+                    {contactStatusMessage}
+                  </p>
                 </form>
               </div>
             </section>
