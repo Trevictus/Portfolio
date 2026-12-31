@@ -1,27 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 
-const acknowledgementKey = 'portfolio_quarantine_ack'
 const closeTransitionMs = 240
 
 export function QuarantineModal() {
-  const [isOpen, setIsOpen] = useState(
-    () => typeof window !== 'undefined' && window.sessionStorage.getItem(acknowledgementKey) !== 'true',
-  )
+  const [isOpen, setIsOpen] = useState(true)
   const [isRendered, setIsRendered] = useState(isOpen)
-  const [storageError, setStorageError] = useState(false)
   const confirmButtonRef = useRef<HTMLButtonElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
 
   const acknowledge = useCallback(() => {
-    try {
-      window.sessionStorage.setItem(acknowledgementKey, 'true')
-      setStorageError(false)
-      setIsOpen(false)
-    } catch (error) {
-      console.error('No se pudo guardar el reconocimiento del aviso de cuarentena.', error)
-      setStorageError(true)
-    }
+    setIsOpen(false)
   }, [])
 
   useEffect(() => {
@@ -129,13 +118,6 @@ export function QuarantineModal() {
             <span className="quarantine-status__value is-calibrating">EN CURSO</span>
           </div>
         </div>
-
-        {storageError && (
-          <p className="quarantine-error" role="alert">
-            ERROR DE REGISTRO // No se pudo guardar el reconocimiento. Comprueba el almacenamiento
-            de sesión e inténtalo de nuevo.
-          </p>
-        )}
 
         <button
           ref={confirmButtonRef}
