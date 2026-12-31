@@ -220,7 +220,7 @@ export function SeabedSectionModal({ section, onClose, data }: SeabedSectionModa
       }}
     >
       <section
-        className="seabed-modal"
+        className={`seabed-modal${renderedSection === 'softSkills' ? ' seabed-modal--soft-skills' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="seabed-modal-title"
@@ -295,12 +295,12 @@ export function SeabedSectionModal({ section, onClose, data }: SeabedSectionModa
               <div className="soft-log">
                 {data.softSkills.map((skill, index) => (
                   <article className="soft-log__entry" key={skill.title}>
-                    <span className="soft-log__index">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="soft-log__indicator" aria-label="Estado activo" role="img" />
-                    <div>
+                    <div className="soft-log__meta">
+                      <span className="soft-log__index">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="soft-log__indicator" aria-label="Estado activo" role="img" />
                       <h3>{skill.title}</h3>
-                      <p>{skill.description}</p>
                     </div>
+                    <p>{skill.description}</p>
                   </article>
                 ))}
               </div>

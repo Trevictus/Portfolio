@@ -51,7 +51,7 @@ export const portfolioData = {
       id: 'neon-orbit',
       tier: 1,
       title: 'Trazapiezas',
-      tagline: 'PWA Mobile-First · Trazabilidad de Stock y API REST',
+      tagline: 'PWA Mobile-First · Trazabilidad de stock y API REST',
       description: 'Sistema integral Mobile-First diseñado para resolver el control de inventario y la trazabilidad de recambios en talleres mecánicos (Cazapiezas S.L.). Gestiona el ciclo completo de cada pieza desde su entrada por albarán y ubicación en estanterías con códigos QR hasta su montaje final en un vehículo vinculado por matrícula, bastidor (VIN) y código de motor.',
       highlights: [
         'Trazabilidad total por matrícula (Vehículo ↔ Pieza): historial inmutable de movimientos (STOCK / USED) con operario responsable, VIN, código de motor y exportación de informes técnicos a PDF (jsPDF).',
@@ -74,7 +74,7 @@ export const portfolioData = {
       id: 'void-market',
       tier: 2,
       title: 'Tabletop Mastering',
-      tagline: 'Plataforma Full-Stack · Gestión de Partidas, Grupos y Rankings',
+      tagline: 'Plataforma full-Stack · Gestión de Partidas, grupos y rankings',
       description: 'Plataforma web diseñada para clubes y grupos de juegos de mesa que permite organizar sesiones en un calendario interactivo, gestionar colecciones compartidas integradas con BoardGameGeek (BGG), registrar resultados y consultar rankings globales o por grupo en tiempo real bajo cumplimiento RGPD.',
       highlights: [
         'Integración con BoardGameGeek (BGG): búsqueda e importación de fichas oficiales con caché TTL en MongoDB (más modo mock offline) y creación de juegos personalizados con subida de portadas.',
@@ -96,7 +96,7 @@ export const portfolioData = {
       id: 'pulse-board',
       tier: 3,
       title: 'EducaDino',
-      tagline: 'Plataforma Educativa Full-Stack · Angular 21 + Spring Boot 3.4',
+      tagline: 'Plataforma educativa full-Stack · Angular 21 + Spring Boot 3.4',
       description: 'Plataforma web educativa diseñada para aprender sobre dinosaurios de forma interactiva. Combina una enciclopedia taxonómica filtrable, tres minijuegos con seguimiento de progreso y subida de nivel en tiempo real, y una tienda educativa con carrito persistente respaldada por una API REST segura en Java 21 y Spring Boot.',
       highlights: [
         'Enciclopedia y taxonomía interactiva: consulta de especies con filtros por período geológico, dieta y orden taxonómico (Saurischia, Ornithischia), curiosidades y sistema de favoritos.',
@@ -119,7 +119,7 @@ export const portfolioData = {
       id: 'tiny-comet',
       tier: 4,
       title: 'Athletic Bugs',
-      tagline: 'Web App Mobile-First · Habit Tracker Gamificado (Vanilla JS + Pixel Art)',
+      tagline: 'Web App Mobile-First · Habit tracker gamificado (Vanilla JS + Pixel Art)',
       description: 'Aplicación web mobile-first de seguimiento de hábitos deportivos con estética Pixel Art Retro Gym encapsulada en un simulador de iPhone. Construida sin frameworks ni dependencias externas, gira en torno a Buggy, un avatar modular dibujado con CSS puro que evoluciona visualmente en tiempo real según el entrenamiento registrado y el estado de ánimo.',
       highlights: [
         'Avatar modular Buggy en CSS puro: personaje pixel-art compuesto por cabeza, torso y piernas que escalan, cambian de paleta y animan su postura en tiempo real mediante variables CSS y atributos data-* según la carga física y el estado de ánimo.',
@@ -140,18 +140,20 @@ export const portfolioData = {
     },
   ] satisfies Project[],
   softSkills: [
-    { title: 'Curiosidad', description: 'Siempre explorando tecnologias y mejores soluciones.', icon: '🧭' },
-    { title: 'Colaboracion', description: 'Comunico ideas con claridad y disfruto construir en equipo.', icon: '🤝' },
-    { title: 'Resolucion', description: 'Analizo problemas complejos hasta convertirlos en sistemas simples.', icon: '🧩' },
-    { title: 'Creatividad', description: 'Encuentro formas originales de unir funcionalidad y narrativa.', icon: '✨' },
+    { title: 'Fiabilidad, compromiso y ownership', description: 'Alta responsabilidad sobre cada entregable y compromiso firme con los plazos y la calidad técnica. Capacidad demostrada para sostener la estabilidad del producto y cumplir objetivos críticos incluso ante imprevistos.', icon: '🛡️' },
+    { title: 'Adaptabilidad y agilidad técnica', description: 'Versatilidad para integrarme rápidamente en distintos stacks tecnológicos (Angular, React, Spring Boot, Node.js, Three.js) y reajustar prioridades mediante metodologías ágiles (Scrumban) sin comprometer la arquitectura.', icon: '🔄' },
+    { title: 'Comunicación efectiva y escucha activa', description: 'Facilidad para traducir necesidades reales de negocio en especificaciones técnicas claras, manteniendo una comunicación fluida con usuarios finales, compañeros de equipo y documentación técnica (Swagger, manuales y ADRs).', icon: '💬' },
+    { title: 'Profesionalidad, formalidad y rigor', description: 'Trato formal, respetuoso y estructurado en entornos profesionales. Atención al detalle en estándares de código, seguridad, cumplimiento normativo (RGPD/WCAG) y trazabilidad en el control de versiones.', icon: '📋' },
+    { title: 'Trabajo en equipo y colaboración', description: 'Experiencia desarrollando proyectos colaborativos de principio a fin, respetando flujos de trabajo compartidos, revisiones de código y una coordinación constante para alcanzar objetivos comunes.', icon: '🤝' },
+    { title: 'Resolución analítica de problemas', description: 'Enfoque metódico y sereno para diagnosticar incidencias en despliegue, red o persistencia, priorizando soluciones escalables y mantenibles frente a parches temporales.', icon: '🧩' },
   ] satisfies SoftSkill[],
   hardSkills: [
-    { category: 'Frontend', skills: [{ name: 'Frontend & Ecosistema SPA', level: 92 }, { name: 'Gráficos 3D Web & Fundamentos Vanilla', level: 76 }] },
-    { category: 'Backend', skills: [{ name: 'Backend & Arquitectura API REST', level: 88 }, { name: 'Bases de Datos & Persistencia', level: 85 }] },
-    { category: 'DevOps/Tools', skills: [{ name: 'DevOps, Contenedores & Observabilidad', level: 82 }, { name: 'Seguridad Web, QA & Testing', level: 80 }] },
+    { category: 'Frontend', skills: [{ name: 'Frontend & ecosistema SPA', level: 92 }, { name: 'Gráficos 3D Web & fundamentos Vanilla', level: 76 }] },
+    { category: 'Backend', skills: [{ name: 'Backend & arquitectura API REST', level: 88 }, { name: 'Bases de datos & persistencia', level: 85 }] },
+    { category: 'DevOps/Tools', skills: [{ name: 'DevOps, contenedores & observabilidad', level: 82 }, { name: 'Seguridad Web, QA & testing', level: 80 }] },
   ] satisfies HardSkillCategory[],
   contact: {
-    message: '¿Tienes una idea interesante? Encontre mi siguiente navegante de galaxias.',
+    message: '¿Tienes una idea interesante? Encontré a mi siguiente navegante de galaxias.',
     email: 'victorgomtej@gmail.com',
     links: {
       github: 'https://github.com/Trevictus',
@@ -160,7 +162,7 @@ export const portfolioData = {
   },
   easterEgg: {
     title: 'Archivo secreto: Sonido de una estrella',
-    description: 'Una roca sospechosamente normal que guarda un pequeno misterio intergalactico.',
+    description: 'Una roca sospechosamente normal que guarda un pequeño misterio intergaláctico.',
     videoUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
   },
 }
