@@ -834,3 +834,197 @@ button:focus-visible, a:focus-visible {
   .view-toggle::before, .hud-socials a, .legend-item, .radar-item, .detail-modal, .modal-actions a,
   .seabed-modal-backdrop, .seabed-modal, .contact-card, .seabed-modal__close, .contact-card__action, .contact-form__submit { transition: none; }
 }
+
+.quarantine-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: clamp(12px, 3vw, 32px);
+  background: rgba(4, 9, 17, .86);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+.quarantine-backdrop.is-open { opacity: 1; }
+.quarantine-backdrop[aria-hidden="true"] { pointer-events: none; }
+.quarantine-panel {
+  --quarantine-amber: #fbbf24;
+  position: relative;
+  width: min(680px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: clamp(26px, 5vw, 46px);
+  border: 1px solid rgba(251, 191, 36, .72);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+  background-color: rgba(4, 9, 17, .98);
+  background-image:
+    linear-gradient(rgba(34, 211, 238, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, .035) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(34, 211, 238, .09), transparent 62%);
+  background-size: 32px 32px, 32px 32px, auto;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .56);
+  color: var(--hud-ink);
+  font-family: var(--font-mono);
+  opacity: 0;
+  transform: translateY(12px) scale(.99);
+  transition: opacity 240ms ease-out, transform 240ms ease-out;
+}
+.quarantine-backdrop.is-open .quarantine-panel { opacity: 1; transform: translateY(0) scale(1); }
+.quarantine-panel::before,
+.quarantine-panel::after {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, #fbbf24 0 8px, #101820 8px 16px);
+  content: "";
+  pointer-events: none;
+}
+.quarantine-panel::before { top: 0; }
+.quarantine-panel::after { bottom: 0; }
+.quarantine-header {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(34, 211, 238, .28);
+}
+.quarantine-header::after {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: min(300px, 58%);
+  height: 2px;
+  background: var(--bio-cyan);
+  box-shadow: 0 0 15px rgba(34, 211, 238, .32);
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 78% 50%, 78% 100%, 0 100%);
+  content: "";
+}
+.quarantine-signal {
+  width: 56px;
+  height: 56px;
+  color: var(--quarantine-amber);
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, .24));
+}
+.quarantine-code {
+  margin: 0;
+  color: var(--bio-cyan);
+  font-size: clamp(8px, 1.5vw, 10px);
+  letter-spacing: .12em;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.quarantine-title {
+  max-width: 16ch;
+  margin: 28px 0 14px;
+  color: #f3fbfd;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 5vw, 38px);
+  font-weight: 700;
+  letter-spacing: .035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.quarantine-copy {
+  max-width: 62ch;
+  margin: 0;
+  color: #c0d1d6;
+  font-size: clamp(12px, 1.7vw, 14px);
+  line-height: 1.9;
+}
+.quarantine-status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 26px 0;
+}
+.quarantine-status__module {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(34, 211, 238, .2);
+  background: rgba(8, 24, 32, .62);
+}
+.quarantine-status__label,
+.quarantine-status__value {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.quarantine-status__label {
+  margin-bottom: 8px;
+  color: #91aab2;
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+.quarantine-status__value {
+  color: var(--bio-cyan);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.quarantine-status__value.is-calibrating { color: var(--quarantine-amber); }
+.quarantine-error {
+  margin: -10px 0 16px;
+  color: var(--quarantine-amber);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.quarantine-confirm {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 18px;
+  border: 1px solid var(--quarantine-amber);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  color: var(--abyss);
+  background: var(--quarantine-amber);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: clamp(10px, 1.8vw, 12px);
+  font-weight: 700;
+  letter-spacing: .035em;
+  line-height: 1.65;
+  text-align: center;
+  transition: color 150ms ease-out, background-color 150ms ease-out, transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+.quarantine-confirm:hover {
+  color: var(--abyss);
+  background: var(--bio-cyan);
+  border-color: var(--bio-cyan);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(34, 211, 238, .2);
+}
+.quarantine-confirm:active { transform: translateY(0); }
+.quarantine-confirm:focus-visible {
+  outline: 2px solid #effcff;
+  outline-offset: 4px;
+}
+@media (max-width: 480px) {
+  .quarantine-backdrop { padding: 12px; }
+  .quarantine-panel { max-height: calc(100dvh - 24px); padding: 30px 20px; }
+  .quarantine-header { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; padding-bottom: 17px; }
+  .quarantine-signal { width: 42px; height: 42px; }
+  .quarantine-title { margin-top: 22px; }
+  .quarantine-status { grid-template-columns: 1fr; gap: 6px; margin: 20px 0; }
+  .quarantine-status__module { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 11px; }
+  .quarantine-status__label { margin-bottom: 0; }
+}
+@media (max-width: 480px) and (max-height: 640px) {
+  .quarantine-panel { padding: 22px 18px; }
+  .quarantine-header { gap: 10px; padding-bottom: 12px; }
+  .quarantine-signal { width: 38px; height: 38px; }
+  .quarantine-title { margin: 18px 0 10px; font-size: 23px; }
+  .quarantine-copy { font-size: 11px; line-height: 1.65; }
+  .quarantine-status { gap: 4px; margin: 16px 0; }
+  .quarantine-status__module { padding: 7px 9px; }
+  .quarantine-confirm { min-height: 48px; padding: 9px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quarantine-backdrop,
+  .quarantine-panel,
+  .quarantine-confirm { transition: none; }
+}

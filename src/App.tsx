@@ -5,6 +5,7 @@ import { ClassicView } from './components/ui/ClassicView'
 import { DetailModal } from './components/ui/DetailModal'
 import { Hud } from './components/ui/Hud'
 import { ProjectLegend } from './components/ui/ProjectLegend'
+import { QuarantineModal } from './components/ui/QuarantineModal'
 import { SeabedSectionModal } from './components/ui/SeabedSectionModal'
 import { portfolioData, type Project } from './data/portfolioData'
 import type { SeabedSection } from './components/aquarium/SeabedInteractiveProps'
@@ -86,6 +87,7 @@ function App() {
         onClose={() => setActiveSection(null)}
         data={portfolioData}
       />
+      <QuarantineModal />
     </div>
   )
 }
